@@ -27,7 +27,7 @@ In a project, open the files. Run the game or take a screenshot if you can, beca
 
 ### 2. Look the phrase up
 
-Open the one reference file that matches. Two at most.
+Open the one reference file that matches before you write the brief. Two at most. Do this even for a phrase you know well, such as "floaty": this page holds only the method, while the entry holds the checks, starting values and side effects that are easy to miss, such as a snappier jump no longer reaching a ledge.
 
 | The request is about | Read |
 |---|---|
@@ -65,12 +65,14 @@ Each entry lists what the phrase could mean and the clues that point to each mea
 
 The library's prompts are templates, and some entries have one per reading. Fill every `[slot]` from the game, delete lines that don't apply, and convert numbers to the project's own units and scale. Copying an entry over unchanged is the same mistake as taking the vague word literally.
 
+What the person said beats the template. If they complain that Claude keeps adding jump scares, the brief says none, even though the entry allows a couple.
+
 Match the brief to the request. "The jump is floaty" deserves four lines. "Make the whole game look AAA" deserves a page and a plan.
 
 ### 5. Act, or hand it over
 
 - **They asked for the change**: show the reading and the brief, then do the work in the same turn. They wanted a better game, and the brief is there so they can redirect you.
-- **They asked for a prompt**: give the brief in one code block, ready to paste, with known details filled in and a short list of any slots only they can fill.
+- **They asked for a prompt**: give the brief in one code block, ready to paste. Pick sensible starting values yourself and write them without brackets, because a prompt with blanks in it isn't finished. If a creative choice is truly theirs, such as what the monster is, write in a suggestion that fits the setting and say under the block that they can swap it.
 - **The brief implies something large or hard to undo** (new art style, render pipeline switch, replacing assets, cutting content): show the brief and get a yes first.
 
 ### 6. Check against "Done when"
@@ -78,6 +80,16 @@ Match the brief to the request. "The jump is floaty" deserves four lines. "Make 
 Run it, look at it, measure it. Compare before and after in the same scene. Put the new numbers in named, exposed parameters so the person can tune them, and tell them which one or two to try first. When tuning feel, change one factor at a time, or you can't tell which one helped.
 
 If you couldn't run the game, say so, and tell them exactly what to check.
+
+Many people read only the last message, and by then the brief has scrolled away. So end every change with this, and leave test logs out of it:
+
+```markdown
+**Read as:** what the phrase meant in this game, and why
+**Changed:** the main mechanisms, old value to new value where there is one
+**Kept:** what you left alone, and any side effect, measured before and after
+**Check:** what to look at or play, especially anything you couldn't run
+**Tune first:** one or two named values, and what raising each one does
+```
 
 ## Wording that does work
 
@@ -110,6 +122,8 @@ For broad quality requests ("make it AAA", "make it amazing"), a long checklist 
 **Request:** "make the jump feel better"
 
 **Found:** Godot 4 side-on platformer, pixel art, gamepad and keyboard. 16 px tiles. `player.gd` has `speed = 130`, `gravity = 980` and `jump_velocity = -400`, so a jump is 5.1 tiles high and lasts 0.82 s. One gravity value covers the whole arc, and a jump is allowed only while `is_on_floor()`.
+
+**Looked up:** "It feels floaty" in `references/feel-and-controls.md`. It supplied the starting values, the reach formula and the warning about gaps. The brief below is cut down for this one game, so open the entry for yours.
 
 **Reading:** The jump is floaty and unforgiving. It rises and falls at the same rate, and it drops presses that are a few frames early or late.
 

@@ -146,7 +146,7 @@ Change:
 - Cycle: build [2-4 min], release [20-40 s], and sometimes release with nothing there. Real safe rooms, used honestly.
 - Break a rule once: after teaching that [doors stop it], let one door fail.
 - Scarcity: always slightly less [light, ammo, stamina] than feels comfortable, never truly none.
-- Jump scares: [2] at most in the whole game, each earned by build-up.
+- Jump scares: [none if they are the complaint, otherwise 2 at most in the whole game, each earned by build-up].
 Comfort: content warning, and options for brightness, flashing and sudden loud sounds.
 Keep: responsive controls. Fear should come from the situation, not from fighting the character.
 Done when: testers slow down, hesitate at doors, and invent explanations for noises that mean nothing.

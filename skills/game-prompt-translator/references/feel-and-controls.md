@@ -49,7 +49,7 @@ Change:
 - Early release cuts upward speed to [40%], so taps make short hops.
 - Coyote time 0.10 s, jump buffer 0.12 s, corner correction of a few pixels.
 - Landing: 2-3 frame squash, dust, soft thud scaled to fall speed. No movement lock.
-Keep: run speed and jump height. Less air time means less reach, so calculate reach before and after, compare it with the widest gap ([4 tiles]), and add peak hang or air speed if it gets tight.
+Keep: run speed and jump height. Less air time means less reach. Without peak hang, reach = run speed x time to peak x (1 + 1 / sqrt(fall gravity scale)); hang adds roughly 10-15%. For an exact figure, step through the script's own loop. Report reach before and after, compare it with the widest gap ([4 tiles]), and add hang or air speed if it gets tight.
 Done when: tap and hold are clearly different heights, no fair-looking jump is refused, and every gap and platform in the existing levels can still be reached.
 ```
 
