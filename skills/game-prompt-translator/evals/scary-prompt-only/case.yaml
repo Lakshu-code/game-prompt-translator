@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: scary-prompt-only
+expected_outcome: |
+  Returns one ready-to-paste prompt filled in for an abandoned swimming pool in Unreal Engine 5,
+  built on dread, sound, restraint and release, with jump scares limited or excluded.

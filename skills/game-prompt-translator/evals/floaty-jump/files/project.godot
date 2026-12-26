@@ -1,0 +1,9 @@
+config_version=5
+
+[application]
+config/name="Moss Knight"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[display]
+window/size/viewport_width=320
+window/size/viewport_height=180

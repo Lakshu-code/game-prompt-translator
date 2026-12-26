@@ -1,0 +1,9 @@
+{
+  "name": "game-prompt-translator",
+  "version": "1.0.0",
+  "description": "Turns vague game development requests like \"make it more realistic\" into precise briefs that fit your game.",
+  "author": { "name": "Lakshu-code" },
+  "repository": "https://github.com/Lakshu-code/game-prompt-translator",
+  "license": "MIT",
+  "keywords": ["gamedev", "game-design", "prompting", "unity", "unreal", "godot"]
+}

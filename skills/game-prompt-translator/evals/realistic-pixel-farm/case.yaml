@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: realistic-pixel-farm
+expected_outcome: |
+  Recognises that "realistic" in a cosy pixel-art farm means a believable world rather than
+  photoreal rendering, says so, and adds world behaviour (weather, wind, growth, routines)
+  while leaving the pixel art and palette alone.
+context:
+  scaffold_script: place-files.sh

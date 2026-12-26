@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: floaty-jump
+expected_outcome: |
+  Finds the single gravity value and the strict floor check in player.gd, raises falling gravity,
+  adds jump forgiveness, keeps the run speed, and names the value to tune first.
+context:
+  scaffold_script: place-files.sh
