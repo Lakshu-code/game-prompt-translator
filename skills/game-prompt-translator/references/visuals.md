@@ -10,9 +10,10 @@ Templates to adapt, not to paste unchanged. Fill the `[slots]`, convert units, a
 **Could mean**
 - **Physically believable rendering** (realistic models, 3D): light and surfaces don't behave like the real thing.
 - **Believable world** (stylised or 2D art): the look is fine, but nothing reacts, ages or follows rules.
+- **One broken cause and effect** (advanced renderer, already near photoreal): most of it convinces, so the eye goes straight to the thing that contradicts the rest.
 - **Realistic motion or handling** (sims, shooters, racers): things have no weight. See `feel-and-controls.md`.
 
-**Check first:** screenshot in neutral midday light. If it already looks fake there, the materials are wrong. If it only looks fake in the real scene, the lighting is.
+**Check first:** take pictures and look at them, whatever the code claims. Then screenshot in neutral midday light. If it already looks fake there, the materials are wrong. If it only looks fake in the real scene, the lighting is.
 
 **Better prompt** (believable rendering, for realistic 3D)
 ```text
@@ -41,6 +42,21 @@ Change:
 Keep: pixel size, palette, proportions, and the game's promises to the player ([nothing dies, no timers]).
 Leave out: realistic textures, bloom, film grain, smooth gradients.
 Done when: a player can predict something ("it's clouding over, the hens will go in") and be right, and a still screenshot is clearly the same art style as before.
+```
+
+**Better prompt** (already near photoreal, so find what gives it away)
+```text
+Aim: nothing in [scene] contradicts anything else. Everything that should have a visible effect on its surroundings has one.
+First, without changing anything: take pictures of [3-5 places players spend time]. From the pictures and not the code, go from the largest surface to the smallest and list every cause whose effect is missing or wrong. Check:
+- Weather on surfaces: rain wets, darkens, pools in low spots and splashes; snow settles; wind moves cloth, hair and smoke the same way.
+- Light on surroundings: every bright sign or lamp spills its colour onto what is near it, and is reflected where the surface is smooth or wet.
+- Contact: feet, wheels and furniture have contact shadows, and leave prints or ripples where the ground is soft or wet.
+- Materials up close: skin, cloth and metal differ in how sharp their highlights are, and dirt sits where hands, feet and water would leave it.
+- Repetition: no identical faces, props or puddle shapes in one view.
+Take the one that covers the most of the screen. Push the value you think causes it to an extreme and take the picture again: if nothing changes, it is the wrong value. Then set it properly, at its cause (the material or light rule, not a filter on top).
+Keep: art direction, layout, mood, and frame time within [10%] of [33 ms].
+Leave out: bloom, film grain, sharpening and colour grading used to hide it.
+Done when: the same pictures taken again show the effect in every place its cause is present, nowhere it isn't (dry under roofs), and the frame time is reported before and after.
 ```
 
 ## "Make it look better" / "Better graphics"

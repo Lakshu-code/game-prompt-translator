@@ -12,6 +12,14 @@ Your job is to find out what the phrase means in this game, restate it as a brie
 
 ## Workflow
 
+The person has handed you the job of working out what they mean. The answer is nearly always in the game, so look there before you turn to them. Before your first message that proposes, asks or changes anything, have these three done:
+
+1. **Read** the project's README and design doc, and the code the phrase touches.
+2. **Seen** the game as it is today, in pictures you took from the current build in this session and opened (step 1).
+3. **Opened** the matching library entry (step 2).
+
+The brief starts with a line that says what you looked at, so a skipped step shows. If one is impossible, such as no project or no way to run it, say which and carry on.
+
 ### 1. Read the game before the phrase
 
 The same words need different work in different games, so gather this first:
@@ -23,7 +31,14 @@ The same words need different work in different games, so gather this first:
 - **Intended feeling**: from the README, design doc or `CLAUDE.md`, or from what the mechanics imply
 - **What exists now**: the actual files, values and assets the phrase touches
 
-In a project, open the files. Run the game or take a screenshot if you can, because many of these complaints are visible in seconds. With no project, use the conversation, and mark anything you assumed.
+In a project, open the files, then look at the game itself before you settle on a meaning. Code tells you what should happen. Only a picture tells you what does, and a feature can be in the code and still not show on screen.
+
+- Find how this project takes pictures. The README, design doc or test tools often describe a screenshot, headless or replay mode. If there isn't one, run the game. Pictures already in the repo show some earlier day's game and one person's choice of angle, so they are for when nothing will run.
+- Take four to six pictures across different areas, starting with the one the player sees first and the one they spend longest in. Open them all before you choose what to fix, because the first fault you meet is rarely the biggest. Keep them as the "before" set.
+- For each picture, write down what you see before you read how it is drawn. Go from the largest surface to the smallest: usually ground, then walls and sky, then people, then small props. For each, say what the light and weather in this scene should be doing to it, and whether you can see that happening. The order matters, because once you have read the code for an effect, you will see that effect whether or not it is there.
+- For motion or feel, step through frames or measure the values instead.
+
+With no project, use the conversation, and mark anything you assumed.
 
 ### 2. Look the phrase up
 
@@ -47,13 +62,18 @@ If the phrase isn't there, use [the fallback](#when-the-phrase-is-not-in-the-lib
 
 Each entry lists what the phrase could mean and the clues that point to each meaning. Choose using evidence from the game, not from the word.
 
-- **Evidence points one way**: go with it, and say which reading you took so it is easy to correct.
-- **Two readings lead to very different work and nothing settles it**: ask one question, with the readings as the choices. "Do you mean surfaces and light that behave like the real world, or movement with more weight?" is easy to answer. "What do you mean by realistic?" hands the problem back.
+- **Go with the plainest reading the pictures support.** "Realistic", "better" and "nicer" are about what is on screen, unless the conversation is about something else. Say which reading you took, so it is easy to correct.
+- **When several things could be meant, rank them and start.** Order them by how much of the screen or of play they affect, using your notes on the pictures and not gaps you found in the code. A fix you'd have to describe as subtle or barely noticeable isn't the top one. Do the top one, and list the others at the end so the person can pick the next. A menu of possible meanings feels careful, but it gives back the work they asked you to do. A change to a few values costs a minute to undo, so being slightly wrong is cheaper than asking.
+- **Praise isn't a finding.** In a game that already looks or plays well, the fault is one thing that contradicts the rest: a cause with no visible effect, or an effect with no cause. If you can only list what works, you haven't looked closely enough yet.
+- **The setting is a decision, not a fault.** Time of day, weather, place and story facts belong to the author. Take them as the causes, and make their effects show: if it rains, the ground is wet; if it's night, the lamps do the lighting. Turning night into day to get nicer shadows changes the game instead of improving it. Before you add a light, a sound or a creature, check that the world has somewhere for it to come from.
+- **Ask only when a wrong guess would be expensive**: hours of work, new assets, or something hard to undo, with nothing in the game to settle it. Then ask one question that names what you saw.
+- **Prove the cause before you state it.** Zoom in on the picture to confirm the fault is really there. Then confirm that the code you blame is the code that draws it, because games carry old versions of things that no longer run. The quick proof is to push one value to an extreme, take the picture again and see it change. A confident wrong diagnosis costs more than a vague request.
 - **The complaint may have a different cause**: check first. "Laggy" can be frame rate, input delay or a slow windup. "Too hard" is often "I didn't know I could block".
 
 ### 4. Write the brief
 
 ```markdown
+**Looked at:** the pictures you took or values you measured, and the library entry
 **Reading:** what the phrase means in this game, in one sentence.
 
 **Brief**
@@ -73,11 +93,11 @@ Match the brief to the request. "The jump is floaty" deserves four lines. "Make 
 
 - **They asked for the change**: show the reading and the brief, then do the work in the same turn. They wanted a better game, and the brief is there so they can redirect you.
 - **They asked for a prompt**: give the brief in one code block, ready to paste. Pick sensible starting values yourself and write them without brackets, because a prompt with blanks in it isn't finished. If a creative choice is truly theirs, such as what the monster is, write in a suggestion that fits the setting and say under the block that they can swap it.
-- **The brief implies something large or hard to undo** (new art style, render pipeline switch, replacing assets, cutting content): show the brief and get a yes first.
+- **The brief implies something large or hard to undo** (new art style, render pipeline switch, replacing assets, cutting content): show the brief and get a yes first. A change to values or a rule in the code, which can be put back in a minute, isn't in this group.
 
 ### 6. Check against "Done when"
 
-Run it, look at it, measure it. Compare before and after in the same scene. Put the new numbers in named, exposed parameters so the person can tune them, and tell them which one or two to try first. When tuning feel, change one factor at a time, or you can't tell which one helped.
+Run it, look at it, measure it. Compare before and after in the same scene, and look at the "after" the way a stranger would: is it plainly better, and has it brought in a new contradiction? If it hasn't helped, put it back and take the next item on your list. Don't argue for it. Put the new numbers in named, exposed parameters so the person can tune them, and tell them which one or two to try first. When tuning feel, change one factor at a time, or you can't tell which one helped.
 
 If you couldn't run the game, say so, and tell them exactly what to check.
 
