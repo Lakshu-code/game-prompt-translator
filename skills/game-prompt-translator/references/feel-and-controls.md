@@ -13,7 +13,7 @@ Templates to adapt. Times assume 60 fps: 1 frame is about 17 ms. Change one fact
 - **Poor acceleration curve**: too slippery or too abrupt.
 - **Awkward mapping**: common actions on hard-to-reach buttons.
 
-**Check first:** which action, on which device? A complaint that only appears on one device is usually mapping or dead zone, not tuning.
+**Check first:** which action, on which device? Try the same action on gamepad, keyboard and touch. If just one of them feels wrong, look at its button mapping and dead zones before you touch the movement values.
 
 **Better prompt**
 ```text

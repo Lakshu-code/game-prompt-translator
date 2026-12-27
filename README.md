@@ -127,3 +127,5 @@ It checks the format and updates the phrase list above. Test cases are in `skill
 ## License
 
 [MIT](LICENSE)
+
+This is an unofficial, community-made project. It isn't affiliated with or endorsed by Anthropic. Claude, and the engines and other products named here, are trademarks of their owners.
