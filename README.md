@@ -46,14 +46,14 @@ Then Claude makes the change and tells you which value to tune first.
 **Claude Code, as a plugin**
 
 ```
-/plugin marketplace add Lakshu-code/game-prompt-translator
+/plugin marketplace add lemonyleo/game-prompt-translator
 /plugin install game-prompt-translator@game-prompt-translator
 ```
 
 **Claude Code, as a personal skill**
 
 ```bash
-git clone https://github.com/Lakshu-code/game-prompt-translator.git
+git clone https://github.com/lemonyleo/game-prompt-translator.git
 mkdir -p ~/.claude/skills
 cp -r game-prompt-translator/skills/game-prompt-translator ~/.claude/skills/
 ```

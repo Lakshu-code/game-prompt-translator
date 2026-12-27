@@ -1,7 +1,7 @@
 {
   "name": "game-prompt-translator",
   "description": "A skill that turns vague game development requests into precise briefs.",
-  "owner": { "name": "Lakshu-code" },
+  "owner": { "name": "lemonyleo" },
   "plugins": [
     {
       "name": "game-prompt-translator",
