@@ -2,6 +2,10 @@
 
 A Claude skill that turns "make it more realistic" into something Claude can actually build.
 
+![Animated illustration. The request "make it more realistic" on a pixel-art farm. The usual guess adds bloom, a brown filter and a lens flare. The skill reads the game first, so it rains and the hens run in, the soil gets wet and the crops grow, and at night the lamps come on. The pixel art stays the same.](assets/demo.webp)
+
+<sub>An illustration of one phrase on one kind of game, not a screen recording.</sub>
+
 Game developers describe problems by feeling: *floaty*, *flat*, *boring*, *not epic enough*. Claude then has to guess, and it usually guesses the most common meaning of the word rather than the right one for your game. This skill makes Claude look at your game first, work out what you mean, and write itself a detailed brief before it changes anything.
 
 It covers **95 prompts** across graphics, controls, combat, levels, difficulty, UI, audio, story and production. It works with any engine.
